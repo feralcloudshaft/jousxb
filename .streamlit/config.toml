@@ -1,0 +1,11 @@
+# Streamlit 全局主题：与 src/theme.py 的亮色图表设计保持一致
+[theme]
+base = "light"
+primaryColor = "#2a78d6"
+backgroundColor = "#f9f9f7"
+secondaryBackgroundColor = "#fcfcfb"
+textColor = "#0b0b0b"
+font = "sans serif"
+
+[server]
+headless = true

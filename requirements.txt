@@ -1,0 +1,10 @@
+# 运行时依赖（保持最少）
+pandas>=2.0
+# plotly 6.x 搭配 kaleido 0.2.1 已实测可用；官方宣布 2025-09 后移除 kaleido v0
+# 支持，故锁 <6.3 防止未来 6.x 静默破坏 PNG 导出（升级 plotly 时需同步验证导出）
+plotly>=6.0,<6.3
+# width="stretch" 参数（图表/按钮/下载按钮）自 1.47.0 起提供
+streamlit>=1.47
+requests>=2.31
+# 0.2.1 自带 Chromium、无需本机 Chrome；1.x 需外部 Chrome，为保证开箱即用暂不升级
+kaleido==0.2.1

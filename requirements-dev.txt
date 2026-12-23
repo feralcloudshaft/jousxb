@@ -1,0 +1,6 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# 开发依赖（运行项目本身不需要）
+-r requirements.txt
+pytest>=8.0
+ruff>=0.6      # lint（配置见 pyproject.toml 的 [tool.ruff]）
+vulture>=2.11  # 死代码检测（误报豁免见 [tool.vulture]）

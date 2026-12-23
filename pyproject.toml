@@ -1,0 +1,41 @@
+# 项目元数据（安装走 requirements.txt；本文件用于声明元数据与工具配置）
+[project]
+name = "tic-cslt-analyzer"
+version = "1.0.0"
+description = "外国持有美国长期国债（TIC CSLT）数据的抓取、清洗、分解与可视化工具"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["TIC", "Treasury", "CSLT", "U.S. Treasuries", "data-viz"]
+authors = [{ name = "Yivermouth" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+# lint 基线：E4/E7/E9/F/I/UP/RET/RUF/PLR 全量启用，CI 与本地均可 `ruff check .`
+# E402 豁免：app.py / main.py / scripts 均需先 sys.path 引导再导入 src，属既有结构
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "RET", "RUF", "PLR"]
+ignore = [
+    "RUF001",   # 字符串文案有意使用 ·、Δ、▲、▼ 等排版字符，非标识符歧义
+    "RUF002",   # 中文 docstring 同理（·、—、→ 等属正常中文排版）
+    "RUF003",   # 中文注释同理
+    "PLR2004",  # 领域常量比较（13 个月同比、4 线标注上限等）上下文自解释
+    "PLR0915",  # Streamlit 单页 main() 与 plotly 图表工厂天然冗长
+]
+
+[tool.ruff.lint.per-file-ignores]
+"app.py" = ["E402"]
+"main.py" = ["E402"]
+"scripts/*.py" = ["E402"]
+"tests/test_gallery.py" = ["E402"]
+"tests/test_scripts.py" = ["E402"]
+
+# vulture 死代码检测的误报豁免：
+# data_date 是 st.cache_data 的缓存失效键（读不读都参与哈希）；kw 是测试桩吞参
+[tool.vulture]
+ignore_names = ["data_date", "kw"]
